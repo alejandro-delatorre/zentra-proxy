@@ -1,0 +1,19 @@
+[Unit]
+Description=Zentra Monitoring Proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+User=zentra
+Group=zentra
+RuntimeDirectory=zentra
+RuntimeDirectoryMode=0750
+ExecStart=/usr/sbin/zentra-proxy -c /etc/zentra/zentra_proxy.conf
+ExecStop=/bin/kill -SIGTERM $MAINPID
+PIDFile=/run/zentra/zentra-proxy.pid
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
