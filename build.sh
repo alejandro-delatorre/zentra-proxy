@@ -68,7 +68,7 @@ autoreconf -fvi
 
 echo "==> [5/9] Configurando build"
 ./configure \
-    --enable-proxy --enable-ipv6 --with-sqlite3 --with-libpcre2 --with-openssl \
+    --enable-proxy --enable-ipv6 --with-sqlite3 --with-libpcre2 --with-openssl --with-net-snmp \
     --sysconfdir=/etc/zentra --localstatedir=/var --prefix=/usr \
     >/dev/null
 
@@ -116,7 +116,7 @@ Section: net
 Priority: optional
 Architecture: amd64
 Installed-Size: ${PKG_SIZE}
-Depends: libsqlite3-0, libpcre2-8-0, libssl3, libcurl4, libevent-2.1-7
+Depends: libsqlite3-0, libpcre2-8-0, libssl3, libcurl4, libevent-2.1-7, libevent-extra-2.1-7, libevent-pthreads-2.1-7, libsnmp40
 Maintainer: Nuanet <soporte@nuanet.com.mx>
 Description: Zentra Monitoring Proxy
  Componente recolector de Zentra (Nuanet Monitoring-as-a-Service).
